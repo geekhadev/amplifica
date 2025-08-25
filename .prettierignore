@@ -1,0 +1,51 @@
+resources/js/components/ui/*
+resources/js/ziggy.js
+resources/views/mail/*
+
+# Dependencias
+node_modules
+vendor
+
+# Archivos de construcción
+dist
+build
+public/build
+
+# Archivos de caché
+.cache
+.npm
+.yarn
+
+# Archivos de configuración
+package-lock.json
+yarn.lock
+composer.lock
+
+# Archivos de entorno
+.env
+.env.*
+!.env.example
+
+# Archivos de IDE
+.idea
+.vscode
+*.sublime-*
+
+# Archivos de sistema
+.DS_Store
+Thumbs.db
+
+# Archivos de logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Archivos de cobertura
+coverage
+.nyc_output
+
+# Archivos temporales
+*.swp
+*.swo
+*~

@@ -1,0 +1,19 @@
+version: '3.8'
+
+services:
+    amplifica_mysql:
+        image: mysql:8.0
+        platform: linux/amd64
+        container_name: amplifica-mysql
+        environment:
+            MYSQL_ROOT_PASSWORD: amplifica_pass
+            MYSQL_DATABASE: amplifica_db
+            MYSQL_USER: amplifica_user
+            MYSQL_PASSWORD: amplifica_pass
+        ports:
+            - '6432:3306'
+    amplifica_redis:
+        image: redis:6
+        container_name: amplifica-redis
+        ports:
+            - '6433:6379'
