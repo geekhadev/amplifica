@@ -2,6 +2,20 @@
 
 Amplifica es una aplicación web moderna construida con Laravel 12, React 19, Inertia.js y Tailwind CSS. Es una plataforma completa de gestión empresarial que incluye módulos para configuración, ventas, almacén y soporte.
 
+## 🚀 Funcionalidades alicadas
+
+- **Configuración**: Configuración de la empresa, canales (solo WooCommerce)
+
+- **Productos**: Sincronización de productos desde WooCommerce
+
+> Se sincroniza cada vez que se accede a la ruta de productos (esto es mejorable aplicando caché u otras técnicas). También se sincroniza con un Schedule en la ruta `routes/console.php` que se ejecuta cada 10 segundos.
+
+- **Pedidos**: Sincronización de pedidos desde WooCommerce.
+
+> Se sincroniza cada vez que se accede a la ruta de pedidos (esto es mejorable aplicando caché u otras técnicas). También se sincroniza con un Schedule en la ruta `routes/console.php` que se ejecuta cada 10 segundos.
+
+- **Soporte**: Gestión de usuarios.
+
 ## 🚀 Características
 
 - **Backend**: Laravel 12 con PHP 8.2+
