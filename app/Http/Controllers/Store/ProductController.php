@@ -120,4 +120,47 @@ class ProductController extends Controller
 
         return redirect()->route($this->params['redirectRoute']);
     }
+
+    /**
+     * Download products as CSV.
+     */
+    public function download(Request $request)
+    {
+        $products = Product::with('channel')
+            ->where('company_id', session()->get('company')->id)
+            ->get();
+
+        $filename = 'productos_' . date('Y-m-d_H-i-s') . '.csv';
+
+        $csvContent = '';
+
+        $csvContent .= chr(0xEF).chr(0xBB).chr(0xBF);
+
+        $csvContent .= implode(',', [
+            'ID',
+            'Nombre',
+            'SKU Part',
+            'Precio',
+            'Canal',
+            'Fecha de Creación',
+            'Fecha de Actualización'
+        ]) . "\n";
+
+        foreach ($products as $product) {
+            $csvContent .= implode(',', [
+                $product->id,
+                '"' . str_replace('"', '""', $product->name) . '"',
+                '"' . str_replace('"', '""', $product->sku_part) . '"',
+                $product->price,
+                '"' . str_replace('"', '""', $product->channel ? $product->channel->name : 'N/A') . '"',
+                '"' . $product->created_at->format('Y-m-d H:i:s') . '"',
+                '"' . $product->updated_at->format('Y-m-d H:i:s') . '"'
+            ]) . "\n";
+        }
+
+        return response($csvContent, 200, [
+            'Content-Type' => 'text/csv; charset=UTF-8',
+            'Content-Disposition' => 'attachment; filename="' . $filename . '"',
+        ]);
+    }
 }

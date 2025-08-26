@@ -12,5 +12,6 @@ Route::middleware(['auth', 'verified', 'ensure.company'])->prefix($PREFIX)->grou
         return Inertia::render('dashboard');
     })->name($PREFIX.'.dashboard');
 
+    Route::get('orders/download', [OrderController::class, 'download'])->name($PREFIX.'.orders.download');
     Route::resource('orders', OrderController::class)->except(['create', 'store', 'edit', 'update'])->names($PREFIX.'.orders');
 });

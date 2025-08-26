@@ -104,4 +104,44 @@ class OrderController extends Controller
 
         return redirect()->route($this->params['redirectRoute']);
     }
+
+    /**
+     * Download products as CSV.
+     */
+    public function download(Request $request)
+    {
+        $orders = Order::with('channel')
+            ->where('company_id', session()->get('company')->id)
+            ->orderBy('date', 'desc')
+            ->get();
+
+        $filename = 'ordenes_' . date('Y-m-d_H-i-s') . '.csv';
+
+        $csvContent = '';
+
+        $csvContent .= chr(0xEF).chr(0xBB).chr(0xBF);
+
+        $csvContent .= implode(',', [
+            'ID',
+            'Número',
+            'Fecha',
+            'Canal',
+            'Estado',
+        ]) . "\n";
+
+        foreach ($orders as $order) {
+            $csvContent .= implode(',', [
+                $order->id,
+                $order->number,
+                $order->date,
+                $order->channel->name,
+                $order->status_name
+            ]) . "\n";
+        }
+
+        return response($csvContent, 200, [
+            'Content-Type' => 'text/csv; charset=UTF-8',
+            'Content-Disposition' => 'attachment; filename="' . $filename . '"',
+        ]);
+    }
 }

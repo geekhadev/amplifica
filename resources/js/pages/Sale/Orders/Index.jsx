@@ -11,7 +11,6 @@ import { Table, TableBody, TableHeader, TableRow } from '@/components/ui/table';
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip';
 import AppLayout from '@/layouts/app-layout';
 import { Head } from '@inertiajs/react';
-import { OrderFilters } from './OrderFilters';
 
 // Función para formatear los detalles de los items
 const formatOrderItems = items => {
@@ -44,7 +43,7 @@ const CONFIG = {
   },
 };
 
-export default function Index({ paginate, filters, statuses, channels }) {
+export default function Index({ paginate, filters }) {
   const { params } = useIndex({ CONFIG, paginate, filters });
 
   return (
@@ -52,7 +51,14 @@ export default function Index({ paginate, filters, statuses, channels }) {
       <Head title={CONFIG.title} />
       <TableProvider value={params}>
         <div className="flex h-full flex-1 flex-col p-4">
-          <OrderFilters statuses={statuses} channels={channels} />
+          <div className="flex justify-end">
+            <a
+              href="/sale/orders/download"
+              className="inline-flex items-center justify-center rounded-md bg-blue-600 px-4 py-2 text-sm font-medium text-white hover:bg-blue-700 focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 focus:outline-none"
+            >
+              Descargar CSV
+            </a>
+          </div>
 
           <div className="h-[calc(100vh-190px)] overflow-y-auto rounded-md">
             {paginate.data.length === 0 && <Empty />}
