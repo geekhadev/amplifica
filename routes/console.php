@@ -14,8 +14,8 @@ Schedule::call(function () {
     foreach ($channels as $channel) {
         $wordPressService = new WordPressService($channel->key, $channel->secret, $channel->url);
         $wordPressService->syncProducts();
+        $wordPressService->syncOrders();
     }
 
     Log::info('Sincronización de productos completada');
-})
-    ->everyTenSeconds();
+})->everyTenSeconds();
